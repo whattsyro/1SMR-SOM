@@ -1,0 +1,60 @@
+1. ¿Qué es un Sistema Operativo (SO)?
+Básicamente, es el programa jefe del ordenador. Hace de traductor e intermediario entre tú (y las apps que usas) y los componentes físicos (hardware) para que no tengas que hablarle al procesador en ceros y unos.
+a_T3 Definición y funciones de SO.pdf
+
+* ¿Cómo funciona la cadena? Un programa son instrucciones ordenadas escritas para humanos; al compilarse se traducen a binario para que la máquina lo entienda.
+* Ejemplo de clase (MS Paint): Cuando abres Paint y pintas una casa con el bote naranja, el SO se encarga por detrás de leer tus clics, reservar memoria, mostrar los píxeles en pantalla y guardar el archivo en el disco.
+* a_T3 Definición y funciones de SO.pdf 
+2. ¿Qué hace y cómo se organiza por dentro?
+Su trabajo se resume en dos cosas: abstraer (poner una interfaz cómoda para ocultar lo complejo) y gestionar los recursos del PC. Para ello tira de llamadas al sistema, interrupciones, planificación de procesos y servicios en segundo plano (demonios):
+a_T3 Definición y funciones de SO.pdf
+
+* Procesos: Decide qué programa usa la CPU y durante cuánto tiempo.
+* Memoria (RAM): Reparte memoria a las apps abiertas y la libera al cerrarlas.
+* Entrada/Salida (E/S): Controla periféricos (teclado, ratón, pantalla, impresora).
+* Sistema de archivos: Organiza todo el almacenamiento en carpetas y ficheros.
+* Comunicación y Seguridad: Conecta procesos entre sí y vigila permisos de usuarios y apps.
+* a_T3 Definición y funciones de SO.pdf 
+3. Tipos de Sistemas Operativos
+* Por tareas: Monotarea (una cosa a la vez) vs. Multitarea (varias a la vez, como Windows 11).
+* Por usuarios: Monousuario (uno solo) vs. Multiusuario (varios usuarios a la vez, como Linux).
+* Por interfaz: CLI (solo texto/comandos, como MS-DOS o la terminal) vs. GUI (ventanas, iconos y ratón).
+* Por dónde se usa: Escritorio (Windows 11), Servidor (Ubuntu Server), Móvil (Android) o Embebido (FreeRTOS para IoT/industria).
+* Por licencia: Libre / código abierto (puedes ver, tocar y compartir el código, ej. Debian) vs. Propietario / privativo(código cerrado bajo licencia, ej. Windows 11).
+* a_T3 Definición y funciones de SO.pdf 
+4. El modelo por capas ("el huevo Kinder")
+El SO funciona como capas de cebolla o un huevo Kinder: tú estás fuera y el hardware queda en el centro.
+a_T3 Definición y funciones de SO.pdf
+
+* Orden de fuera hacia dentro: Usuario →   → Aplicaciones →   → Interfaz (GUI o Shell) →   → Servicios y librerías →   → Kernel (núcleo) →   → Hardware.
+* El Kernel: Es el corazón del SO, la única capa que habla directamente con el hardware. En Windows es el núcleo híbrido NT 10.0 y en Linux es un núcleo monolítico rodeado de las utilidades GNU y la Shell (Bash, Zsh...).
+* a_T3 Definición y funciones de SO.pdf 
+5. Windows vs. GNU/Linux vs. macOS
+* Windows: De Microsoft, código cerrado, núcleo híbrido NT 10.0, arquitecturas x86/x64/ARM y sistemas de archivos NTFS, FAT o exFAT.
+* GNU/Linux: De la comunidad, código abierto, multiusuario real, núcleo monolítico y sistemas de archivos como ext4 o btrfs. En el iceberg de Linux va desde distros fáciles de entrada (Ubuntu, Linux Mint, Fedora) hasta intermedias (Debian, Manjaro) y avanzadas/expertas (Arch, Gentoo, Linux From Scratch).
+* macOS: De Apple, licencia privativa (CLUF/EULA), núcleo híbrido, interfaz Aqua y sistema de archivos HFS+(en Windows/NTFS solo lee por defecto).
+* a_T3 Definición y funciones de SO.pdf 
+6. Chuleta de Comandos Linux (WSL) para la defensa oral
+En clase montasteis Debian / Ubuntu sobre WSL en Windows (que también puedes abrir desde el Explorador de Windows en la sección Linux para ver tus carpetas):
+a_T3 Definición y funciones de SO.pdf
+
+* ¿Quién soy y qué máquina uso?
+    * whoami →   → Dice tu usuario actual.
+    * hostname →   → Muestra el nombre del equipo.
+    * uname -a →   → Saca toda la info del kernel y arquitectura. a_T3 Definición y funciones de SO.pdf  
+    * cat /etc/os-release →   → Enseña qué distribución y versión de Linux tienes instalada.
+    * fastfetch →   → Muestra la ficha técnica completa del sistema con el logo en ASCII. a_T3 Definición y funciones de SO.pdf  
+* Moverse y crear archivos (combo de clase):
+    * pwd →   → Te dice en qué ruta exacta estás metido.
+    * ls -l / ls -la →   → Lista carpetas y archivos (-a saca también los ocultos que empiezan por punto, como .bashrc).
+    * mkdir y cd →   → Crean carpetas y entran en ellas (como hicisteis en la jerarquía de Deportes/ con Colectivos/ e Individuales/).
+    * touch archivo.txt →   → Crea un archivo vacío al instante.
+    * nano archivo.txt →   → Abre el editor de texto en la terminal para escribir dentro.
+    * cat archivo.txt →   → Imprime el contenido del archivo directamente por pantalla.
+    * a_T3 Definición y funciones de SO.pdf 
+* Instalar cosas, historial y pipes:
+    * sudo apt update →   → Actualiza la lista de paquetes disponibles.
+    * sudo apt install [paquete] →   → Instala programas nuevos (como figlet, cowsay, sl, cmatrix, lolcat o nyancat).
+    * history / history 10 →   → Muestra los comandos que has ido tirando (o los últimos 10).
+    * | (pipe o tubería) →   → Pasa el resultado de un comando a otro (ej. figlet -F metal Brianda | lolcatpara darle color arcoíris).
+¿Quieres que hagamos un simulacro rápido de la defensa oral con 4 o 5 preguntas típicas del profe sobre esto?
